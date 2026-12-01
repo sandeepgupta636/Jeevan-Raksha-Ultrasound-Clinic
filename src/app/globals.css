@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display), "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: #f4f8f9;
+  --foreground: #10262d;
+  --card: #ffffff;
+  --card-foreground: #10262d;
+  --popover: #ffffff;
+  --popover-foreground: #10262d;
+  --primary: #0b4a5a;
+  --primary-foreground: #ffffff;
+  --secondary: #e3f1f1;
+  --secondary-foreground: #10262d;
+  --muted: #e3f1f1;
+  --muted-foreground: #4f666e;
+  --accent: #f2b84b;
+  --accent-foreground: #1a1200;
+  --destructive: #b42318;
+  --border: #d7e4e7;
+  --input: #d7e4e7;
+  --ring: #58a99e;
+  --chart-1: #0b4a5a;
+  --chart-2: #58a99e;
+  --chart-3: #f2b84b;
+  --chart-4: #4f666e;
+  --chart-5: #7a9da4;
+  --radius: 0.875rem;
+  --sidebar: #07222b;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f2b84b;
+  --sidebar-primary-foreground: #1a1200;
+  --sidebar-accent: #10333b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1b3a43;
+  --sidebar-ring: #58d6c2;
+  --font-body: var(--font-instrument), "Segoe UI", system-ui, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #071a20;
+  --foreground: #e6f1f3;
+  --card: #0d2830;
+  --card-foreground: #e6f1f3;
+  --popover: #0d2830;
+  --popover-foreground: #e6f1f3;
+  --primary: #58d6c2;
+  --primary-foreground: #07222b;
+  --secondary: #10333b;
+  --secondary-foreground: #e6f1f3;
+  --muted: #10333b;
+  --muted-foreground: #9db5bb;
+  --accent: #f2b84b;
+  --accent-foreground: #1a1200;
+  --destructive: #ff8a80;
+  --border: #1b3a43;
+  --input: #1b3a43;
+  --ring: #58d6c2;
+  --sidebar: #04141a;
+  --sidebar-foreground: #e6f1f3;
+  --sidebar-primary: #f2b84b;
+  --sidebar-primary-foreground: #1a1200;
+  --sidebar-accent: #10333b;
+  --sidebar-accent-foreground: #e6f1f3;
+  --sidebar-border: #1b3a43;
+  --sidebar-ring: #58d6c2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: #071a20;
+    --foreground: #e6f1f3;
+    --card: #0d2830;
+    --card-foreground: #e6f1f3;
+    --popover: #0d2830;
+    --popover-foreground: #e6f1f3;
+    --primary: #58d6c2;
+    --primary-foreground: #07222b;
+    --secondary: #10333b;
+    --secondary-foreground: #e6f1f3;
+    --muted: #10333b;
+    --muted-foreground: #9db5bb;
+    --accent: #f2b84b;
+    --accent-foreground: #1a1200;
+    --destructive: #ff8a80;
+    --border: #1b3a43;
+    --input: #1b3a43;
+    --ring: #58d6c2;
+    --sidebar: #04141a;
+    --sidebar-foreground: #e6f1f3;
+    --sidebar-primary: #f2b84b;
+    --sidebar-primary-foreground: #1a1200;
+    --sidebar-accent: #10333b;
+    --sidebar-accent-foreground: #e6f1f3;
+    --sidebar-border: #1b3a43;
+    --sidebar-ring: #58d6c2;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    font-family: var(--font-body);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), "Segoe UI", system-ui, sans-serif;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid #58d6c2;
+    outline-offset: 3px;
+  }
+}
+
+.site-container {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.display-font {
+  font-family: var(--font-display), "Segoe UI", system-ui, sans-serif;
+}
+
+.devanagari-font {
+  font-family: var(--font-devanagari), "Nirmala UI", sans-serif;
+}
+
+@media (max-width: 40rem) {
+  .site-container {
+    width: min(100% - 2rem, 70rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

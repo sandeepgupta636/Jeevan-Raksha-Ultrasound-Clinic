@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  REJECTED
+}
+
+enum CalendarDisplayPreference {
+  AD
+  BS
+}
+
+model User {
+  id              String          @id @default(cuid())
+  name            String          @db.VarChar(160)
+  email           String          @unique @db.VarChar(320)
+  passwordHash    String          @db.VarChar(255)
+  isActive        Boolean         @default(true)
+  createdAt       DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime        @updatedAt @db.Timestamptz(3)
+  auditLogs       AuditLog[]
+  adminSessions   AdminSession[]
+  updatedSettings ClinicSettings? @relation("SettingsUpdatedBy")
+}
+
+model Patient {
+  id           String        @id @default(cuid())
+  fullName     String        @db.VarChar(160)
+  phone        String        @db.VarChar(32)
+  email        String?       @db.VarChar(320)
+  address      String?       @db.VarChar(500)
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+  appointments Appointment[]
+
+  @@index([phone])
+  @@index([createdAt, id])
+}
+
+model Service {
+  id              String        @id @default(cuid())
+  name            String        @db.VarChar(160)
+  description     String        @db.Text
+  durationMinutes Int?
+  isActive        Boolean       @default(false)
+  displayOrder    Int           @default(0)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+  appointments    Appointment[]
+
+  @@index([isActive, displayOrder])
+}
+
+model Appointment {
+  id              String            @id @default(cuid())
+  referenceNumber String            @unique @db.VarChar(32)
+  patientId       String
+  serviceId       String?
+  startAt         DateTime          @db.Timestamptz(3)
+  endAt           DateTime          @db.Timestamptz(3)
+  durationMinutes Int
+  status          AppointmentStatus @default(PENDING)
+  patientNote     String?           @db.Text
+  adminNote       String?           @db.Text
+  createdAt       DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime          @updatedAt @db.Timestamptz(3)
+  patient         Patient           @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  service         Service?          @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([startAt])
+  @@index([status, startAt])
+  @@index([patientId, createdAt])
+  @@index([serviceId, startAt])
+}
+
+model WorkingHours {
+  id          String    @id @default(cuid())
+  dayOfWeek   Int       @unique
+  isOpen      Boolean   @default(false)
+  openingTime DateTime? @db.Time(0)
+  closingTime DateTime? @db.Time(0)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+}
+
+model BlockedPeriod {
+  id            String   @id @default(cuid())
+  startDateTime DateTime @db.Timestamptz(3)
+  endDateTime   DateTime @db.Timestamptz(3)
+  reason        String?  @db.VarChar(240)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([startDateTime, endDateTime])
+}
+
+model ClinicSettings {
+  id                                String                    @id @default("clinic") @db.VarChar(32)
+  timezone                          String                    @default("Asia/Kathmandu") @db.VarChar(64)
+  defaultAppointmentDurationMinutes Int
+  minimumAdvanceMinutes             Int?
+  maximumAdvanceDays                Int?
+  calendarDisplayPreference         CalendarDisplayPreference @default(AD)
+  bookingEnabled                    Boolean                   @default(false)
+  updatedById                       String?                   @unique
+  createdAt                         DateTime                  @default(now()) @db.Timestamptz(3)
+  updatedAt                         DateTime                  @updatedAt @db.Timestamptz(3)
+  updatedBy                         User?                     @relation("SettingsUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String   @db.VarChar(80)
+  entityType String   @db.VarChar(80)
+  entityId   String   @db.VarChar(80)
+  details    Json?    @db.JsonB
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique @db.Char(64)
+  userId    String
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
+
+model AdminLoginRateLimit {
+  keyHash         String    @id @db.Char(64)
+  failedAttempts  Int       @default(0) @map("attempts")
+  windowStartedAt DateTime  @db.Timestamptz(3)
+  blockedUntil   DateTime? @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([updatedAt])
+}
